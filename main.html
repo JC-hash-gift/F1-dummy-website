@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>F1</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    .next-race-countdown {
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: rgba(255,30,30,0.18);
+      border-radius: 4px;
+      padding: 1px 7px;
+      margin-left: 4px;
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+
+  <!--LOADING SCREEN-->
+  <div id="loading-screen" class="show">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/f/f2/New_era_F1_logo.png" alt="F1 Logo" class="fade-logo"/>
+  </div>
+
+  <!--NAVBARS-->
+  <header>
+    <div class="navbar">
+      <a href="main.html">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/f/f2/New_era_F1_logo.png" alt="F1 Logo" class="logo" />
+      </a>
+      <nav class="nav-links">
+        <a href="schedule.html">Schedule</a>
+        <a href="results.html">Results</a>
+        <a href="drivers.html">Drivers</a>
+        <a href="teams.html">Teams</a>
+        <a href="store.html">Store</a>
+      </nav>
+    </div>
+  </header>
+
+  <!--NEXT RACE-->
+  <div class="next-race">
+    <span>🏁 Loading...</span>
+  </div>
+
+  <main>
+    <!--HERO-->
+    <section class="hero">
+      <video autoplay muted loop playsinline>
+        <source src="F1 Edit - Survivor (2024 Hype Video) 1080p.mp4" type="video/mp4">
+      </video>
+      <div class="hero-content">
+        <h1>Welcome to F1 World</h1>
+        <p>Speed. Precision. Practice.</p>
+      </div>
+    </section>
+
+    <!--CLIPS-->
+    <section class="Clips-YT">
+      <h2 class="season-title">2026 Season - Drivers</h2>
+      <div class="Stories">
+        <div class="Story"></div>
+      </div>
+    </section>
+
+    <!--SEASON SECTION-->
+    <section class="season-section">
+      <h1 class="season-title">2026 Season</h1>
+
+      <!--DRIVERS-->
+      <h2 class="drivers-subheading">Drivers</h2>
+      <div class="driver-cards">
+        <!-- auto-populated -->
+      </div>
+
+      <hr class="section-divider">
+
+      <!--TEAMS-->
+      <h2 class="drivers-subheading">Teams</h2>
+      <div class="team-cards">
+        <div class="driver-cards">
+          <!-- auto-populated -->
+        </div>
+      </div>
+
+      <hr class="section-divider">
+
+      <!--DRIVERS GRID-->
+      <h2 class="season-title">2026 Season - Drivers</h2>
+      <div class="driver-grid">
+        <div class="grid-card oscar">
+          <img src="https://media.formula1.com/image/upload/c_fill,w_720/q_auto/v1740000001/common/f1/2026/mclaren/oscpia01/2026mclarenoscpia01right.webp" alt="Driver 1">
+          <p>Oscar Piastri</p>
+        </div>
+        <div class="grid-card norris">
+          <img src="https://media.formula1.com/image/upload/c_fill,w_720/q_auto/v1740000001/common/f1/2026/mclaren/lannor01/2026mclarenlannor01right.webp" alt="Driver 2">
+          <p>Lando Norris</p>
+        </div>
+        <div class="grid-card leclerc">
+          <img src="https://media.formula1.com/image/upload/c_fill,w_720/q_auto/v1740000001/common/f1/2026/ferrari/chalec01/2026ferrarichalec01right.webp" alt="Driver 3">
+          <p>Charles Leclerc</p>
+        </div>
+        <div class="grid-card hamilton">
+          <img src="https://media.formula1.com/image/upload/c_fill,w_720/q_auto/v1740000001/common/f1/2026/ferrari/lewham01/2026ferrarilewham01right.webp" alt="Driver 4">
+          <p>Lewis Hamilton</p>
+        </div>
+        <div class="grid-card russell">
+          <img src="https://media.formula1.com/image/upload/c_fill,w_720/q_auto/v1740000001/common/f1/2026/mercedes/georus01/2026mercedesgeorus01right.webp" alt="Driver 5">
+          <p>George Russell</p>
+        </div>
+        <div class="grid-card antonelli">
+          <img src="https://media.formula1.com/image/upload/c_fill,w_720/q_auto/v1740000001/common/f1/2026/mercedes/andant01/2026mercedesandant01right.webp" alt="Driver 6">
+          <p>Kimi Antonelli</p>
+        </div>
+        <div class="grid-card verstappen">
+          <img src="https://media.formula1.com/image/upload/c_fill,w_720/q_auto/v1740000001/common/f1/2026/redbullracing/maxver01/2026redbullracingmaxver01right.webp" alt="Driver 7">
+          <p>Max Verstappen</p>
+        </div>
+        <div class="grid-card hadjar">
+          <img src="https://media.formula1.com/image/upload/c_fill,w_720/q_auto/v1740000001/common/f1/2026/redbullracing/isahad01/2026redbullracingisahad01right.webp" alt="Driver 8">
+          <p>Isack Hadjar</p>
+        </div>
+        <div class="grid-card albon">
+          <img src="https://media.formula1.com/image/upload/c_fill,w_720/q_auto/v1740000001/common/f1/2026/williams/alealb01/2026williamsalealb01right.webp" alt="Driver 9">
+          <p>Alexander Albon</p>
+        </div>
+        <div class="grid-card sainz">
+          <img src="https://media.formula1.com/image/upload/c_fill,w_720/q_auto/v1740000001/common/f1/2026/williams/carsai01/2026williamscarsai01right.webp" alt="Driver 10">
+          <p>Carlos Sainz</p>
+        </div>
+        <div class="grid-card hulkenberg">
+          <img src="https://media.formula1.com/image/upload/c_fill,w_720/q_auto/v1740000001/common/f1/2026/audi/nichul01/2026audinichul01right.webp" alt="Driver 11">
+          <p>Nico Hulkenberg</p>
+        </div>
+        <div class="grid-card bortoleto">
+          <img src="https://media.formula1.com/image/upload/c_fill,w_720/q_auto/v1740000001/common/f1/2026/audi/gabbor01/2026audigabbor01right.webp" alt="Driver 12">
+          <p>Gabriel Bortoleto</p>
+        </div>
+        <div class="grid-card lawson">
+          <img src="https://media.formula1.com/image/upload/c_fill,w_720/q_auto/v1740000001/common/f1/2026/racingbulls/lialaw01/2026racingbullslialaw01right.webp" alt="Driver 13">
+          <p>Liam Lawson</p>
+        </div>
+        <div class="grid-card lindblad">
+          <img src="https://media.formula1.com/image/upload/c_fill,w_720/q_auto/v1740000001/common/f1/2026/racingbulls/arvlin01/2026racingbullsarvlin01right.webp" alt="Driver 14">
+          <p>Arvid Lindblad</p>
+        </div>
+        <div class="grid-card alonso">
+          <img src="https://media.formula1.com/image/upload/c_fill,w_720/q_auto/v1740000001/common/f1/2026/astonmartin/feralo01/2026astonmartinferalo01right.webp" alt="Driver 15">
+          <p>Fernando Alonso</p>
+        </div>
+        <div class="grid-card stroll">
+          <img src="https://media.formula1.com/image/upload/c_fill,w_720/q_auto/v1740000001/common/f1/2026/astonmartin/lanstr01/2026astonmartinlanstr01right.webp" alt="Driver 16">
+          <p>Lance Stroll</p>
+        </div>
+        <div class="grid-card ocon">
+          <img src="https://media.formula1.com/image/upload/c_fill,w_720/q_auto/v1740000001/common/f1/2026/haas/estoco01/2026haasestoco01right.webp" alt="Driver 17">
+          <p>Esteban Ocon</p>
+        </div>
+        <div class="grid-card bearman">
+          <img src="https://media.formula1.com/image/upload/c_fill,w_720/q_auto/v1740000001/common/f1/2026/haas/olibea01/2026haasolibea01right.webp" alt="Driver 18">
+          <p>Oliver Bearman</p>
+        </div>
+        <div class="grid-card gasly">
+          <img src="https://media.formula1.com/image/upload/c_fill,w_720/q_auto/v1740000001/common/f1/2026/alpine/piegas01/2026alpinepiegas01right.webp" alt="Driver 19">
+          <p>Pierre Gasly</p>
+        </div>
+        <div class="grid-card colapinto">
+          <img src="https://media.formula1.com/image/upload/c_fill,w_720/q_auto/v1740000001/common/f1/2026/alpine/fracol01/2026alpinefracol01right.webp" alt="Driver 20">
+          <p>Franco Colapinto</p>
+        </div>
+        <div class="grid-card perez">
+          <img src="https://media.formula1.com/image/upload/c_fill,w_720/q_auto/v1740000001/common/f1/2026/cadillac/serper01/2026cadillacserper01right.webp" alt="Driver 21">
+          <p>Sergio Perez</p>
+        </div>
+        <div class="grid-card bottas">
+          <img src="https://media.formula1.com/image/upload/c_fill,w_720/q_auto/v1740000001/common/f1/2026/cadillac/valbot01/2026cadillacvalbot01right.webp" alt="Driver 22">
+          <p>Valtteri Bottas</p>
+        </div>
+      </div>
+
+      <hr class="section-divider">
+
+      <!--TEAMS GRID-->
+      <h2 class="season-title">2026 Season - Teams</h2>
+      <div class="driver-grid" id="teams-grid">
+
+        <div class="grid-card oscar norris">
+          <div class="team-card-inner">
+            <img class="team-logo-badge" src="https://media.formula1.com/image/upload/c_fit,h_64/q_auto/v1740000000/common/f1/2025/mclaren/2025mclarenlogowhite.webp" alt="McLaren Logo">
+            <img class="team-car-img" src="https://media.formula1.com/image/upload/c_lfill,w_314/q_auto/v1740000001/common/f1/2026/mclaren/2026mclarencarright.webp" alt="McLaren">
+          </div>
+          <p>McLaren Mastercard</p>
+        </div>
+
+        <div class="grid-card leclerc hamilton">
+          <div class="team-card-inner">
+            <img class="team-logo-badge" src="https://media.formula1.com/image/upload/c_fit,h_64/q_auto/v1740000000/common/f1/2025/ferrari/2025ferrarilogowhite.webp" alt="Ferrari Logo">
+            <img class="team-car-img" src="https://media.formula1.com/image/upload/c_lfill,w_314/q_auto/v1740000001/common/f1/2026/ferrari/2026ferraricarright.webp" alt="Ferrari">
+          </div>
+          <p>Scuderia Ferrari</p>
+        </div>
+
+        <div class="grid-card russell antonelli">
+          <div class="team-card-inner">
+            <img class="team-logo-badge" src="https://media.formula1.com/image/upload/c_fit,h_64/q_auto/v1740000000/common/f1/2025/mercedes/2025mercedeslogowhite.webp" alt="Mercedes Logo">
+            <img class="team-car-img" src="https://media.formula1.com/image/upload/c_lfill,w_314/q_auto/v1740000001/common/f1/2026/mercedes/2026mercedescarright.webp" alt="Mercedes">
+          </div>
+          <p>Mercedes-AMG PETRONAS</p>
+        </div>
+
+        <div class="grid-card verstappen hadjar">
+          <div class="team-card-inner">
+            <img class="team-logo-badge" src="https://media.formula1.com/image/upload/c_fit,h_64/q_auto/v1740000000/common/f1/2025/redbullracing/2025redbullracinglogowhite.webp" alt="Red Bull Logo">
+            <img class="team-car-img" src="https://media.formula1.com/image/upload/c_lfill,w_314/q_auto/v1740000001/common/f1/2026/redbullracing/2026redbullracingcarright.webp" alt="Red Bull Racing">
+          </div>
+          <p>Oracle Red Bull Racing</p>
+        </div>
+
+        <div class="grid-card albon sainz">
+          <div class="team-card-inner">
+            <img class="team-logo-badge" src="https://media.formula1.com/image/upload/c_fit,h_64/q_auto/v1740000000/common/f1/2025/williams/2025williamslogowhite.webp" alt="Williams Logo">
+            <img class="team-car-img" src="https://media.formula1.com/image/upload/c_lfill,w_314/q_auto/v1740000001/common/f1/2026/williams/2026williamscarright.webp" alt="Williams">
+          </div>
+          <p>Atlassian Williams</p>
+        </div>
+
+        <div class="grid-card hulkenberg bortoleto">
+          <div class="team-card-inner">
+            <img class="team-logo-badge" src="https://media.formula1.com/image/upload/c_fit,h_64/q_auto/v1740000001/common/f1/2026/audi/2026audilogowhite.webp" alt="Audi Logo">
+            <img class="team-car-img" src="https://media.formula1.com/image/upload/c_lfill,w_314/q_auto/v1740000001/common/f1/2026/audi/2026audicarright.webp" alt="Audi">
+          </div>
+          <p>Audi Revolut</p>
+        </div>
+
+        <div class="grid-card lawson lindblad">
+          <div class="team-card-inner">
+            <img class="team-logo-badge" src="https://media.formula1.com/image/upload/c_fit,h_64/q_auto/v1740000000/common/f1/2025/racingbulls/2025racingbullslogowhite.webp" alt="Racing Bulls Logo">
+            <img class="team-car-img" src="https://media.formula1.com/image/upload/c_lfill,w_314/q_auto/v1740000001/common/f1/2026/racingbulls/2026racingbullscarright.webp" alt="Racing Bulls">
+          </div>
+          <p>Visa Cash App Racing Bulls</p>
+        </div>
+
+        <div class="grid-card alonso stroll">
+          <div class="team-card-inner">
+            <img class="team-logo-badge" src="https://media.formula1.com/image/upload/c_fit,h_64/q_auto/v1740000000/common/f1/2025/astonmartin/2025astonmartinlogowhite.webp" alt="Aston Martin Logo">
+            <img class="team-car-img" src="https://media.formula1.com/image/upload/c_lfill,w_314/q_auto/v1740000001/common/f1/2026/astonmartin/2026astonmartincarright.webp" alt="Aston Martin">
+          </div>
+          <p>Aston Martin Aramco</p>
+        </div>
+
+        <div class="grid-card ocon bearman">
+          <div class="team-card-inner">
+            <img class="team-logo-badge" src="https://media.formula1.com/image/upload/c_fit,h_64/q_auto/v1740000000/common/f1/2025/haas/2025haaslogowhite.webp" alt="Haas Logo">
+            <img class="team-car-img" src="https://media.formula1.com/image/upload/c_lfill,w_314/q_auto/v1740000001/common/f1/2026/haas/2026haascarright.webp" alt="Haas">
+          </div>
+          <p>TGR Haas</p>
+        </div>
+
+        <div class="grid-card gasly colapinto">
+          <div class="team-card-inner">
+            <img class="team-logo-badge" src="https://media.formula1.com/image/upload/c_fit,h_64/q_auto/v1740000000/common/f1/2025/alpine/2025alpinelogowhite.webp" alt="Alpine Logo">
+            <img class="team-car-img" src="https://media.formula1.com/image/upload/c_lfill,w_314/q_auto/v1740000001/common/f1/2026/alpine/2026alpinecarright.webp" alt="Alpine">
+          </div>
+          <p>BWT Alpine</p>
+        </div>
+
+        <div class="grid-card perez bottas">
+          <div class="team-card-inner">
+            <img class="team-logo-badge" src="https://media.formula1.com/image/upload/c_fit,h_64/q_auto/v1740000001/common/f1/2026/cadillac/2026cadillaclogowhite.webp" alt="Cadillac Logo">
+            <img class="team-car-img" src="https://media.formula1.com/image/upload/c_lfill,w_314/q_auto/v1740000001/common/f1/2026/cadillac/2026cadillaccarright.webp" alt="Cadillac">
+          </div>
+          <p>Cadillac</p>
+        </div>
+
+      </div>
+
+      <hr class="section-divider">
+
+      <!--PARTNERS-->
+      <div class="partners-section">
+        <h2 class="season-title">Our Partners</h2>
+        <div class="partners-logos">
+          <a href="https://www.lvmh.com/en" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/fom-website/2020/sponsors/lvmh.webp" alt="Partner 1"></a>
+          <a href="http://bit.ly/2IjWDjE" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/content/dam/fom-website/2020/sponsors/pirelli.webp" alt="Partner 2"></a>
+          <a href="https://www.saudiaramco.com/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/content/dam/fom-website/2020/sponsors/aramco.webp" alt="Partner 3"></a>
+          <a href="https://www.heineken.com/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000001/common/f1/logo/heineken/logoheinekenoutlinedlight.webp" alt="Partner 4"></a>
+          <a href="https://aws.amazon.com/f1/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/content/dam/fom-website/2020/sponsors/AWS%20GLOBAL.webp" alt="Partner 5"></a>
+          <a href="https://www.lenovo.com/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/fom-website/2020/sponsors/lenovo.webp" alt="Partner 6"></a>
+          <a href="https://inmotion.dhl/en/formula-1/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/content/dam/fom-website/2020/sponsors/dhl.webp" alt="Partner 7"></a>
+          <a href="https://www.qatarairways.com/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/content/dam/fom-website/2020/sponsors/qatar.webp" alt="Partner 8"></a>
+          <a href="http://www.msccruises.com/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/content/dam/fom-website/2020/sponsors/msc.webp" alt="Partner 9"></a>
+          <a href="https://www.salesforce.com/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/content/dam/fom-website/2020/sponsors/salesforce.webp" alt="Partner 10"></a>
+          <a href="https://www.louisvuitton.com/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/fom-website/2020/sponsors/louis%20vuitton.webp" alt="Partner 11"></a>
+          <a href="https://www.tagheuer.com/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/fom-website/2020/sponsors/TAGH_Shield_Monochrome_White-pw1.webp" alt="Partner 12"></a>
+          <a href="https://www.lvmh.com/en/our-maisons/wines-spirits" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/fom-website/2020/sponsors/moet%20hennessy.webp" alt="Partner 13"></a>
+          <a href="https://www.americanexpress.com/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/fom-website/2020/sponsors/Amex.webp" alt="Partner 14"></a>
+          <a href="https://www.pepsico.com/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/fom-website/2020/sponsors/pepsico.webp" alt="Partner 15"></a>
+          <a href="https://www.crypto.com/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/content/dam/fom-website/2020/sponsors/crypto.com.webp" alt="Partner 16"></a>
+          <a href="https://www.sc.com/en/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000001/common/f1/logo/standardchartered/standardchartered.webp" alt="Partner 17"></a>
+          <a href="https://www.santander.com/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/fom-website/2020/sponsors/santander.webp" alt="Partner 18"></a>
+          <a href="https://www.corporate.marsh.com/global/about/our-brand/marsh-f1.html" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000001/fom-website/2020/sponsors/marsh.webp" alt="Partner 19"></a>
+          <a href="https://www.globant.com/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/fom-website/2020/sponsors/globant.webp" alt="Partner 20"></a>
+          <a href="https://www.allwyn.com/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/fom-website/2020/sponsors/allwyn.webp" alt="Partner 21"></a>
+          <a href="https://www.pwc.com/us/en.html" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/fom-website/2020/sponsors/pwc.webp" alt="Partner 22"></a>
+          <a href="https://www.nestle.com/brands/chocolate-confectionery/kitkat" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/fom-website/2020/sponsors/nestle.webp" alt="Partner 23"></a>
+          <a href="https://www.barillagroup.com/en/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/fom-website/2020/sponsors/barilla.webp" alt="Partner 24"></a>
+          <a href="https://www.visitlasvegas.com/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/fom-website/2020/sponsors/las%20vegas.webp" alt="Partner 25"></a>
+          <a href="https://www.liqui-moly.com/en/in/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000001/fom-website/2020/sponsors/liqui-moly.webp" alt="Partner 26"></a>
+          <a href="https://www.paramountplus.com/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/fom-website/2020/sponsors/Paramount+.webp" alt="Partner 27"></a>
+          <a href="https://go.puma.com/formula1-pp" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/content/dam/fom-website/2020/sponsors/puma.webp" alt="Partner 28"></a>
+          <a href="https://www.tatacommunications.com/sports/powering-f1/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/content/dam/fom-website/2020/sponsors/TATA.webp" alt="Partner 29"></a>
+          <a href="https://www.aggreko.com/en-gb/sectors/events" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/fom-website/2020/sponsors/aggreko.webp" alt="Partner 30"></a>
+          <a href="https://www.arcosdorados.com/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/content/dam/fom-website/2020/sponsors/mcdonalds.webp" alt="Partner 31"></a>
+          <a href="https://www.t-mobile.com/benefits/las-vegas-grand-prix" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000001/common/f1/logo/tmobile/tmobile.webp" alt="Partner 32"></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer></footer>
+
+  <script>
+    const loader = document.getElementById("loading-screen");
+    const logo = document.querySelector(".fade-logo");
+    const hero = document.querySelector(".hero");
+
+    window.addEventListener("load", () => {
+      logo.classList.add("fade-animation");
+      setTimeout(() => {
+        loader.classList.remove("show");
+        hero.classList.add("show");
+      }, 1200);
+    });
+  </script>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

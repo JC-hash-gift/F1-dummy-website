@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>F1 – Schedule</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    .next-race-countdown {
+      color: #fff; font-size: 0.85rem; font-weight: 600;
+      background: rgba(255,30,30,0.18); border-radius: 4px;
+      padding: 1px 7px; margin-left: 4px; letter-spacing: 0.5px;
+    }
+
+    /* ─── PAGE HERO ─── */
+    .schedule-hero {
+      position: relative; width: 100%; height: 72vh; min-height: 400px;
+      overflow: hidden; display: flex; align-items: flex-end;
+    }
+    .schedule-hero-bg {
+      position: absolute; inset: 0; background-size: cover;
+      background-position: center center; filter: brightness(0.52);
+    }
+    .schedule-hero::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(to top, #000 0%, rgba(0,0,0,0.55) 55%, transparent 100%);
+      z-index: 1;
+    }
+    .schedule-hero-content {
+      position: relative; z-index: 2; padding: 2.5rem 3rem 3rem; max-width: 750px;
+    }
+    .schedule-hero-eyebrow {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 3px;
+      color: #ff1e1e; text-transform: uppercase; margin-bottom: 0.5rem;
+    }
+    /* soft transition underline on hover */
+    .schedule-hero-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.8rem, 4.5vw, 3rem);
+      font-weight: 900; color: #fff; line-height: 1.1;
+      margin: 0 0 0.6rem; text-shadow: 0 2px 12px rgba(0,0,0,0.7);
+      cursor: default;
+      text-decoration: underline transparent;
+      text-underline-offset: 8px;
+      text-decoration-thickness: 2px;
+      transition: text-decoration-color 0.45s ease;
+    }
+    .schedule-hero-title:hover {
+      text-decoration-color: #ff1e1e;
+    }
+    .schedule-hero-meta {
+      display: flex; flex-wrap: wrap; gap: 0.85rem; align-items: center; margin-top: 1rem;
+    }
+    .meta-chip {
+      display: flex; align-items: center; gap: 0.4rem;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 6px; padding: 0.35rem 0.75rem;
+      font-size: 0.82rem; font-weight: 600; color: #fff; backdrop-filter: blur(4px);
+    }
+    .schedule-hero-countdown-big {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 700; color: #ff1e1e;
+      margin-top: 1rem; letter-spacing: 4px;
+      text-shadow: 0 0 20px rgba(255,30,30,0.4);
+    }
+
+    /* ─── SEASON DROPDOWN ─── */
+    .season-selector-bar {
+      background: #060606;
+      border-bottom: 1px solid #1a1a1a;
+      padding: 0.8rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .season-selector-label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 3px;
+      color: #444; text-transform: uppercase;
+    }
+    .season-select {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.88rem; font-weight: 700;
+      color: #fff; background: #111;
+      border: 1px solid #2e2e2e; border-radius: 8px;
+      padding: 0.42rem 2.4rem 0.42rem 0.9rem;
+      cursor: pointer; appearance: none; -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 11 7'%3E%3Cpath fill='none' stroke='%23ff1e1e' stroke-width='1.5' d='M1 1l4.5 4.5L10 1'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.8rem center;
+      transition: border-color 0.2s;
+    }
+    .season-select:focus { outline: none; border-color: #ff1e1e; }
+    .season-select option { background: #111; color: #fff; }
+
+    /* ─── TABS ─── */
+    .schedule-tabs-bar {
+      display: flex; border-bottom: 2px solid #222;
+      padding: 0 2rem; background: #000; position: sticky; top: 0; z-index: 50;
+    }
+    .tab-btn {
+      font-family: 'Orbitron', sans-serif; font-size: 0.85rem; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase; color: #555;
+      background: none; border: none; border-bottom: 3px solid transparent;
+      padding: 1.1rem 2rem; cursor: pointer;
+      transition: color 0.2s, border-color 0.2s; margin-bottom: -2px;
+    }
+    .tab-btn.active { color: #fff; border-bottom-color: #ff1e1e; }
+    .tab-btn:hover:not(.active) { color: #ccc; }
+    .tab-panel { display: none; padding: 2.5rem 2rem; }
+    .tab-panel.active { display: block; }
+
+    /* ─── SECTION LABEL ─── */
+    .races-section-label {
+      font-family: 'Orbitron', sans-serif; font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 3px; color: #ff1e1e; text-transform: uppercase;
+      margin: 0 0 1.4rem; padding-bottom: 0.5rem;
+      border-bottom: 1px solid #1e1e1e; display: block;
+    }
+
+    /* ─── FEATURED CARD ─── */
+    .featured-race {
+      display: flex; align-items: stretch;
+      background: linear-gradient(135deg, #111 0%, #1c1c1c 100%);
+      border-radius: 18px; overflow: hidden; border: 1px solid #252525;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.5); margin-bottom: 2.8rem;
+      min-height: 270px; cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+    }
+    .featured-race::before {
+      content: ''; position: absolute; inset: 0; border-radius: 18px;
+      background-image: repeating-linear-gradient(
+        45deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 4px,
+        transparent 4px, transparent 8px
+      ), radial-gradient(circle at top right, rgba(255,0,0,0.06), transparent 70%);
+      z-index: 0; pointer-events: none;
+    }
+    .featured-race:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 18px 52px rgba(255,30,30,0.15), 0 8px 32px rgba(0,0,0,0.6);
+    }
+    .featured-race-name {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.05rem, 2.4vw, 1.6rem);
+      font-weight: 900; color: #fff; margin: 0 0 0.35rem;
+      text-decoration: underline transparent;
+      text-underline-offset: 5px;
+      text-decoration-thickness: 2px;
+      transition: text-decoration-color 0.4s ease;
+    }
+    .featured-race:hover .featured-race-name {
+      text-decoration-color: #ff1e1e;
+    }
+    .featured-race-img {
+      width: 46%; min-height: 250px; object-fit: cover;
+      object-position: center; flex-shrink: 0; display: block; position: relative; z-index: 1;
+    }
+    .featured-race-info {
+      flex: 1; padding: 2rem 2rem 2rem 1.8rem;
+      display: flex; flex-direction: column; justify-content: center; position: relative; z-index: 1;
+    }
+    .featured-race-eyebrow {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 3px;
+      color: #ff1e1e; text-transform: uppercase; margin-bottom: 0.6rem;
+    }
+    .featured-race-circuit { color: #888; font-size: 0.87rem; margin-bottom: 1.3rem; }
+    .featured-meta-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .featured-chip {
+      background: rgba(255,255,255,0.05); border: 1px solid #2e2e2e;
+      border-radius: 6px; padding: 0.28rem 0.75rem; font-size: 0.78rem; color: #ccc; font-weight: 600;
+    }
+    .featured-chip.red {
+      background: rgba(255,30,30,0.1); border-color: rgba(255,30,30,0.25); color: #ff6b6b;
+    }
+
+    /* ─── RACE GRID ─── */
+    .race-grid-wrap { margin-top: 0.5rem; }
+    .race-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+
+    /* ─── RACE CARD ─── */
+    .race-card {
+      background: linear-gradient(145deg, #111 0%, #1a1a1a 100%);
+      border-radius: 14px; overflow: hidden; border: 1px solid #222;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4); cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex; flex-direction: column; position: relative;
+    }
+    .race-card::before {
+      content: ''; position: absolute; inset: 0; border-radius: 14px;
+      background-image: repeating-linear-gradient(
+        45deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 4px,
+        transparent 4px, transparent 8px
+      ), radial-gradient(circle at top right, rgba(255,0,0,0.05), transparent 70%);
+      z-index: 0; pointer-events: none;
+    }
+    .race-card:hover {
+      transform: translateY(-7px) scale(1.02);
+      box-shadow: 0 16px 44px rgba(255,30,30,0.14), 0 6px 24px rgba(0,0,0,0.5);
+    }
+    .race-card-name {
+      font-family: 'Orbitron', sans-serif; font-size: 0.82rem;
+      font-weight: 800; color: #fff; margin-bottom: 0.22rem; line-height: 1.3;
+      text-decoration: underline transparent;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+      transition: text-decoration-color 0.4s ease;
+    }
+    .race-card:hover .race-card-name {
+      text-decoration-color: #ff1e1e;
+    }
+    .race-card-img {
+      width: 100%; height: 155px; object-fit: cover; object-position: center;
+      display: block; position: relative; z-index: 1;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 60%, rgba(0,0,0,0) 100%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 60%, rgba(0,0,0,0) 100%);
+    }
+    .race-card-body { padding: 0.85rem 1.1rem 1.1rem; flex: 1; position: relative; z-index: 1; }
+    .race-card-round {
+      font-size: 0.6rem; font-weight: 700; letter-spacing: 2px;
+      color: #ff1e1e; text-transform: uppercase; margin-bottom: 0.3rem;
+    }
+    .race-card-circuit { font-size: 0.71rem; color: #666; margin-bottom: 0.65rem; }
+    .race-card-footer { display: flex; align-items: center; justify-content: space-between; }
+    .race-card-date { font-size: 0.72rem; font-weight: 600; color: #888; }
+
+    /* ─── HISTORICAL VIEW ─── */
+    #historical-view { display: none; padding: 2.5rem 2rem; }
+    .historical-header {
+      display: flex; align-items: baseline; gap: 1.2rem; margin-bottom: 2rem;
+    }
+    .historical-season-title {
+      font-family: 'Orbitron', sans-serif; font-size: 2rem; font-weight: 900;
+      color: #fff; border-bottom: 3px solid #ff1e1e; padding-bottom: 0.3rem; display: inline-block;
+    }
+    .historical-race-count {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; color: #555; text-transform: uppercase;
+    }
+
+    /* ─── PARTNERS ─── */
+    .schedule-partners {
+      padding: 3rem 2rem 2.5rem;
+      border-top: 1px solid #1a1a1a;
+      text-align: center;
+    }
+    .partners-logos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;   /* CHANGE from flex-start to center */
+      align-items: center;
+      margin-top: 1.5rem;
+    }
+    .partner-logo {
+      width: 120px;              /* INCREASE from 110px */
+      height: 70px;              /* INCREASE from 64px */
+      border-radius: 12px;
+      padding: 8px;
+    }
+    .partner-logo img { width: 100%; height: 100%; object-fit: contain; }
+    .partner-logo:hover {
+      background: #333; box-shadow: 0 4px 18px rgba(80,80,80,0.15); transform: scale(1.12);
+    }
+
+    /* ─── SEASON OVER ─── */
+    .season-over { text-align: center; padding: 3.5rem 2rem; color: #444; font-size: 1rem; }
+    .season-over .big { font-size: 3rem; display: block; margin-bottom: 1rem; }
+
+    @media (max-width: 900px) { .race-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) {
+      .race-grid { grid-template-columns: 1fr; }
+      .featured-race { flex-direction: column; }
+      .featured-race-img { width: 100%; min-height: 180px; }
+      .featured-race-info { padding: 1.5rem; }
+      .schedule-hero-content { padding: 1.5rem 1.2rem 2rem; }
+      .tab-btn { padding: 1rem 1rem; font-size: 0.72rem; letter-spacing: 1px; }
+      .tab-panel { padding: 1.5rem 0.9rem; }
+      #historical-view { padding: 1.5rem 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!--LOADING SCREEN-->
+  <div id="loading-screen" class="show">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/f/f2/New_era_F1_logo.png" alt="F1 Logo" class="fade-logo"/>
+  </div>
+
+  <!--NAVBAR-->
+  <header>
+    <div class="navbar">
+      <a href="main.html">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/f/f2/New_era_F1_logo.png" alt="F1 Logo" class="logo" />
+      </a>
+      <nav class="nav-links">
+        <a href="schedule.html">Schedule</a>
+        <a href="results.html">Results</a>
+        <a href="drivers.html">Drivers</a>
+        <a href="teams.html">Teams</a>
+        <a href="store.html">Store</a>
+      </nav>
+    </div>
+  </header>
+
+  <!--NEXT RACE BANNER-->
+  <div class="next-race"><span>🏁 Loading...</span></div>
+
+  <!--SEASON YEAR DROPDOWN-->
+  <div class="season-selector-bar">
+    <span class="season-selector-label">Season</span>
+    <select class="season-select" id="seasonSelect">
+      <option value="2026" selected>2026</option>
+      <option value="2025">2025</option>
+      <option value="2024">2024</option>
+      <option value="2023">2023</option>
+      <option value="2022">2022</option>
+      <option value="2021">2021</option>
+      <option value="2020">2020</option>
+      <option value="2019">2019</option>
+      <option value="2018">2018</option>
+    </select>
+  </div>
+
+  <!--HERO — shown only for 2026 (current/live) -->
+  <div class="schedule-hero" id="liveHero">
+    <div class="schedule-hero-bg" id="heroBackground"></div>
+    <div class="schedule-hero-content">
+      <div class="schedule-hero-eyebrow" id="heroEyebrow">NEXT RACE</div>
+      <h1 class="schedule-hero-title" id="heroTitle">—</h1>
+      <div class="schedule-hero-meta" id="heroMeta"></div>
+      <div class="schedule-hero-countdown-big" id="heroCountdown"></div>
+    </div>
+  </div>
+
+  <!--TABS — shown only for 2026 -->
+  <div class="schedule-tabs-bar" id="liveTabs">
+    <button class="tab-btn active" data-tab="upcoming">Upcoming</button>
+    <button class="tab-btn" data-tab="previous">Previous</button>
+  </div>
+
+  <!--UPCOMING TAB-->
+  <div class="tab-panel active" id="tab-upcoming">
+    <span class="races-section-label" id="upcoming-featured-label">UP NEXT AFTER</span>
+    <div id="upcoming-featured"></div>
+    <div class="race-grid-wrap" id="upcoming-grid-wrap" style="display:none">
+      <span class="races-section-label" id="upcoming-grid-label">MORE UPCOMING RACES</span>
+      <div class="race-grid" id="upcoming-grid"></div>
+    </div>
+  </div>
+
+  <!--PREVIOUS TAB-->
+  <div class="tab-panel" id="tab-previous">
+    <span class="races-section-label">MOST RECENT</span>
+    <div id="previous-featured"></div>
+    <div class="race-grid-wrap" id="previous-grid-wrap" style="display:none">
+      <span class="races-section-label" id="previous-grid-label">EARLIER THIS SEASON</span>
+      <div class="race-grid" id="previous-grid"></div>
+    </div>
+  </div>
+
+  <!--HISTORICAL VIEW — shown for 2018–2025 and any non-live year-->
+  <div id="historical-view">
+    <div class="historical-header">
+      <div class="historical-season-title" id="historical-title">2024 Season</div>
+      <div class="historical-race-count" id="historical-count"></div>
+    </div>
+    <div class="race-grid" id="historical-grid"></div>
+  </div>
+
+  <!--PARTNERS — always visible -->
+  <hr class="section-divider">
+  <div class="schedule-partners">
+    <h2 class="season-title">Our Partners</h2>
+    <div class="partners-logos">
+      <a href="https://www.lvmh.com/en" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/fom-website/2020/sponsors/lvmh.webp" alt="Partner 1"></a>
+          <a href="http://bit.ly/2IjWDjE" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/content/dam/fom-website/2020/sponsors/pirelli.webp" alt="Partner 2"></a>
+          <a href="https://www.saudiaramco.com/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/content/dam/fom-website/2020/sponsors/aramco.webp" alt="Partner 3"></a>
+          <a href="https://www.heineken.com/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000001/common/f1/logo/heineken/logoheinekenoutlinedlight.webp" alt="Partner 4"></a>
+          <a href="https://aws.amazon.com/f1/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/content/dam/fom-website/2020/sponsors/AWS%20GLOBAL.webp" alt="Partner 5"></a>
+          <a href="https://www.lenovo.com/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/fom-website/2020/sponsors/lenovo.webp" alt="Partner 6"></a>
+          <a href="https://inmotion.dhl/en/formula-1/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/content/dam/fom-website/2020/sponsors/dhl.webp" alt="Partner 7"></a>
+          <a href="https://www.qatarairways.com/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/content/dam/fom-website/2020/sponsors/qatar.webp" alt="Partner 8"></a>
+          <a href="http://www.msccruises.com/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/content/dam/fom-website/2020/sponsors/msc.webp" alt="Partner 9"></a>
+          <a href="https://www.salesforce.com/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/content/dam/fom-website/2020/sponsors/salesforce.webp" alt="Partner 10"></a>
+          <a href="https://www.louisvuitton.com/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/fom-website/2020/sponsors/louis%20vuitton.webp" alt="Partner 11"></a>
+          <a href="https://www.tagheuer.com/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/fom-website/2020/sponsors/TAGH_Shield_Monochrome_White-pw1.webp" alt="Partner 12"></a>
+          <a href="https://www.lvmh.com/en/our-maisons/wines-spirits" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/fom-website/2020/sponsors/moet%20hennessy.webp" alt="Partner 13"></a>
+          <a href="https://www.americanexpress.com/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/fom-website/2020/sponsors/Amex.webp" alt="Partner 14"></a>
+          <a href="https://www.pepsico.com/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/fom-website/2020/sponsors/pepsico.webp" alt="Partner 15"></a>
+          <a href="https://www.crypto.com/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/content/dam/fom-website/2020/sponsors/crypto.com.webp" alt="Partner 16"></a>
+          <a href="https://www.sc.com/en/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000001/common/f1/logo/standardchartered/standardchartered.webp" alt="Partner 17"></a>
+          <a href="https://www.santander.com/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/fom-website/2020/sponsors/santander.webp" alt="Partner 18"></a>
+          <a href="https://www.corporate.marsh.com/global/about/our-brand/marsh-f1.html" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000001/fom-website/2020/sponsors/marsh.webp" alt="Partner 19"></a>
+          <a href="https://www.globant.com/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/fom-website/2020/sponsors/globant.webp" alt="Partner 20"></a>
+          <a href="https://www.allwyn.com/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/fom-website/2020/sponsors/allwyn.webp" alt="Partner 21"></a>
+          <a href="https://www.pwc.com/us/en.html" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/fom-website/2020/sponsors/pwc.webp" alt="Partner 22"></a>
+          <a href="https://www.nestle.com/brands/chocolate-confectionery/kitkat" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/fom-website/2020/sponsors/nestle.webp" alt="Partner 23"></a>
+          <a href="https://www.barillagroup.com/en/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/fom-website/2020/sponsors/barilla.webp" alt="Partner 24"></a>
+          <a href="https://www.visitlasvegas.com/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/fom-website/2020/sponsors/las%20vegas.webp" alt="Partner 25"></a>
+          <a href="https://www.liqui-moly.com/en/in/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000001/fom-website/2020/sponsors/liqui-moly.webp" alt="Partner 26"></a>
+          <a href="https://www.paramountplus.com/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/fom-website/2020/sponsors/Paramount+.webp" alt="Partner 27"></a>
+          <a href="https://go.puma.com/formula1-pp" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/content/dam/fom-website/2020/sponsors/puma.webp" alt="Partner 28"></a>
+          <a href="https://www.tatacommunications.com/sports/powering-f1/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/content/dam/fom-website/2020/sponsors/TATA.webp" alt="Partner 29"></a>
+          <a href="https://www.aggreko.com/en-gb/sectors/events" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/fom-website/2020/sponsors/aggreko.webp" alt="Partner 30"></a>
+          <a href="https://www.arcosdorados.com/" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000000/content/dam/fom-website/2020/sponsors/mcdonalds.webp" alt="Partner 31"></a>
+          <a href="https://www.t-mobile.com/benefits/las-vegas-grand-prix" target="_blank" rel="noopener noreferrer" class="partner-logo"><img src="https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1740000001/common/f1/logo/tmobile/tmobile.webp" alt="Partner 32"></a>
+    </div>
+  </div>
+
+  <footer></footer>
+
+  <script>
+    const loader = document.getElementById("loading-screen");
+    const logo   = document.querySelector(".fade-logo");
+    window.addEventListener("load", () => {
+      logo.classList.add("fade-animation");
+      setTimeout(() => loader.classList.remove("show"), 1200);
+    });
+  </script>
+
+  <script src="script.js"></script>
+
+  <script>
+  // ══════════════════════════════════════════════════════
+  //  CIRCUIT IMAGES
+  // ══════════════════════════════════════════════════════
+  const CIRCUIT_IMAGES = {
+    "Australian Grand Prix":     "https://media.formula1.com/image/upload/t_16by9South/c_lfill,w_3392/q_auto/v1740000001/trackside-images/2026/F1_Grand_Prix_Of_Australia/2265354494.webp",
+    "Chinese Grand Prix":        "https://media.formula1.com/image/upload/t_16by9Centre/c_lfill,w_3392/q_auto/v1740000001/fom-website/2024/China/GettyImages-2149501508.webp",
+    "Japanese Grand Prix":       "https://media.formula1.com/image/upload/c_lfill,w_3392/q_auto/v1740000001/content/dam/fom-website/Upgrade/Misc/GettyImages-1180723227.webp",
+    "Bahrain Grand Prix":        "https://media.formula1.com/image/upload/c_lfill,w_3392/q_auto/v1740000001/content/dam/fom-website/sutton/2017/Bahrain/Sunday/dcc1716ap133.webp",
+    "Saudi Arabian Grand Prix":  "https://images.squarespace-cdn.com/content/v1/612f4f7e00611a662fb50b92/1492db7e-82f0-4f87-97c4-b177530eaaea/i.jpeg",
+    "Miami Grand Prix":          "https://media.formula1.com/image/upload/content/dam/fom-website/2018-redesign-assets/Racehub%20header%20images%2016x9/Miami.jpg",
+    "Emilia Romagna Grand Prix": "https://media.formula1.com/image/upload/t_16by9South/c_lfill,w_3392/q_auto/v1740000001/trackside-images/2025/F1_Grand_Prix_of_Emilia_Romagna/2215722993.webp",
+    "Monaco Grand Prix":         "https://media.formula1.com/image/upload/c_lfill,w_3392/q_auto/v1740000001/fom-website/2026/Miscellaneous/GettyImages-2216810708-1.webp",
+    "Spanish Grand Prix":        "https://media.formula1.com/image/upload/t_16by9South/c_lfill,w_3392/q_auto/v1740000001/fom-website/2026/Miscellaneous/GettyImages-2218123541.webp",
+    "Canadian Grand Prix":       "https://media.formula1.com/image/upload/content/dam/fom-website/2018-redesign-assets/Racehub%20header%20images%2016x9/Canada.jpg",
+    "Austrian Grand Prix":       "https://media.formula1.com/image/upload/c_lfill,w_3392/q_auto/v1740000001/content/dam/fom-website/manual/races/Austria/Race%20Index/austria%20race%20index%201920%201080.webp",
+    "British Grand Prix":        "https://media.formula1.com/image/upload/t_16by9Centre/c_lfill,w_2048/q_auto/v1740000001/fom-website/2025/Great%20Britain/NEED%20TO%20KNOW%20V1%20(3).webp",
+    "Belgian Grand Prix":        "https://media.formula1.com/image/upload/content/dam/fom-website/2018-redesign-assets/Racehub%20header%20images%2016x9/Belgium.jpg",
+    "Hungarian Grand Prix":      "https://motorsporttickets.com/blog/wp-content/uploads/2023/09/1019292649-SUT-20220731-GP2213_150401DSC_0987-1.jpg",
+    "Dutch Grand Prix":          "https://media.formula1.com/image/upload/t_16by9Centre/c_lfill,w_3392/q_auto/v1740000001/trackside-images/2024/F1_Grand_Prix_of_Netherlands/2168422839.webp",
+    "Italian Grand Prix":        "https://media.formula1.com/image/upload/t_16by9South/c_lfill,w_3392/q_auto/v1740000001/trackside-images/2023/F1_Grand_Prix_of_Italy/1657349836.webp",
+    "Azerbaijan Grand Prix":     "https://media.formula1.com/image/upload/c_lfill,w_3392/q_auto/v1740000001/content/dam/fom-website/manual/Misc/ROAD_TO_F1/rsz_1015130123-lat-20180428-_onz8939.webp",
+    "Singapore Grand Prix":      "https://media.formula1.com/image/upload/ar_16:9,c_fill,g_north/c_lfill,w_3392/q_auto/v1740000001/content/dam/fom-website/manual/Singapore2.webp",
+    "United States Grand Prix":  "https://media.formula1.com/image/upload/t_16by9Centre/f_auto/q_auto/v1760886025/fom-website/2025/United%20States%20(Austin)/Formula%201%20extends%20US%20Grand%20Prix%20through%20to%202034%20inclusive.jpg",
+    "Mexico City Grand Prix":    "https://www.grandprixgrandtours.com/wp-content/uploads/2024/04/GPGT_Mexico_Banner_shutterstock_2221159105.webp",
+    "Mexican Grand Prix":        "https://www.grandprixgrandtours.com/wp-content/uploads/2024/04/GPGT_Mexico_Banner_shutterstock_2221159105.webp",
+    "São Paulo Grand Prix":      "https://media.formula1.com/image/upload/content/dam/fom-website/2018-redesign-assets/Racehub%20header%20images%2016x9/Brazil.jpg",
+    "Brazilian Grand Prix":      "https://media.formula1.com/image/upload/content/dam/fom-website/2018-redesign-assets/Racehub%20header%20images%2016x9/Brazil.jpg",
+    "Las Vegas Grand Prix":      "https://www.kimley-horn.com/wp-content/uploads/2024/11/Pit-Building_Overhead-min-resized.jpg",
+    "Qatar Grand Prix":          "https://ct-group.com/me/wp-content/uploads/sites/17/2024/02/Qatar-Grand-Prix-scaled.jpg",
+    "Abu Dhabi Grand Prix":      "https://cdn.roadtrips.com/wp-content/uploads/2016/11/Yas_Marina_circuit.jpg",
+    "French Grand Prix":         "https://media.formula1.com/image/upload/content/dam/fom-website/2018-redesign-assets/Racehub%20header%20images%2016x9/France.jpg",
+    "German Grand Prix":         "https://media.formula1.com/image/upload/content/dam/fom-website/2018-redesign-assets/Racehub%20header%20images%2016x9/Germany.jpg",
+    "Russian Grand Prix":        "https://media.formula1.com/image/upload/content/dam/fom-website/2018-redesign-assets/Racehub%20header%20images%2016x9/Russia.jpg",
+    "Turkish Grand Prix":        "https://media.formula1.com/image/upload/content/dam/fom-website/2018-redesign-assets/Racehub%20header%20images%2016x9/Turkey.jpg",
+    "Portuguese Grand Prix":     "https://media.formula1.com/image/upload/content/dam/fom-website/2018-redesign-assets/Racehub%20header%20images%2016x9/Portugal.jpg",
+    "Styrian Grand Prix":        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUQglKxwFlNsPaJsxsLfqFRM3CtG9p5V_krR412diePFYjEXHQ88jpRk14&s=10",
+    "Tuscan Grand Prix":         "https://media.formula1.com/image/upload/content/dam/fom-website/2018-redesign-assets/Racehub%20header%20images%2016x9/Tuscany.jpg",
+    "Eifel Grand Prix":          "https://media.formula1.com/image/upload/content/dam/fom-website/2018-redesign-assets/Racehub%20header%20images%2016x9/Germany.jpg",
+    "Sakhir Grand Prix":         "https://media.formula1.com/image/upload/content/dam/fom-website/2018-redesign-assets/Racehub%20header%20images%2016x9/Bahrain.jpg",
+    "70th Anniversary Grand Prix":"https://media.formula1.com/image/upload/content/dam/fom-website/2018-redesign-assets/Racehub%20header%20images%2016x9/Great%20Britain.jpg",
+    "Barcelona-Catalunya Grand Prix":        "https://media.formula1.com/image/upload/t_16by9South/c_lfill,w_3392/q_auto/v1740000001/trackside-images/2025/F1_Grand_Prix_of_Spain/2218123541.webp",
+  };
+
+  // ══════════════════════════════════════════════════════
+  //  HISTORICAL CALENDARS  (2018–2025)
+  // ══════════════════════════════════════════════════════
+  const HISTORICAL = {
+    2025: [
+      {round:1,  name:"Australian Grand Prix",     circuit:"Albert Park",              country:"Australia",    date:"16 Mar 2025"},
+      {round:2,  name:"Chinese Grand Prix",         circuit:"Shanghai",                  country:"China",        date:"23 Mar 2025"},
+      {round:3,  name:"Japanese Grand Prix",        circuit:"Suzuka",                    country:"Japan",        date:"6 Apr 2025"},
+      {round:4,  name:"Bahrain Grand Prix",         circuit:"Bahrain International",     country:"Bahrain",      date:"13 Apr 2025"},
+      {round:5,  name:"Saudi Arabian Grand Prix",   circuit:"Jeddah Corniche",           country:"Saudi Arabia", date:"20 Apr 2025"},
+      {round:6,  name:"Miami Grand Prix",           circuit:"Miami International",       country:"USA",          date:"4 May 2025"},
+      {round:7,  name:"Emilia Romagna Grand Prix",  circuit:"Imola",                     country:"Italy",        date:"18 May 2025"},
+      {round:8,  name:"Monaco Grand Prix",          circuit:"Circuit de Monaco",         country:"Monaco",       date:"25 May 2025"},
+      {round:9,  name:"Spanish Grand Prix",         circuit:"Barcelona-Catalunya",       country:"Spain",        date:"1 Jun 2025"},
+      {round:10, name:"Canadian Grand Prix",        circuit:"Gilles Villeneuve",         country:"Canada",       date:"15 Jun 2025"},
+      {round:11, name:"Austrian Grand Prix",        circuit:"Red Bull Ring",             country:"Austria",      date:"29 Jun 2025"},
+      {round:12, name:"British Grand Prix",         circuit:"Silverstone",               country:"UK",           date:"6 Jul 2025"},
+      {round:13, name:"Belgian Grand Prix",         circuit:"Spa-Francorchamps",         country:"Belgium",      date:"27 Jul 2025"},
+      {round:14, name:"Hungarian Grand Prix",       circuit:"Hungaroring",               country:"Hungary",      date:"3 Aug 2025"},
+      {round:15, name:"Dutch Grand Prix",           circuit:"Zandvoort",                 country:"Netherlands",  date:"31 Aug 2025"},
+      {round:16, name:"Italian Grand Prix",         circuit:"Monza",                     country:"Italy",        date:"7 Sep 2025"},
+      {round:17, name:"Azerbaijan Grand Prix",      circuit:"Baku City Circuit",         country:"Azerbaijan",   date:"21 Sep 2025"},
+      {round:18, name:"Singapore Grand Prix",       circuit:"Marina Bay",                country:"Singapore",    date:"5 Oct 2025"},
+      {round:19, name:"United States Grand Prix",   circuit:"Circuit of the Americas",   country:"USA",          date:"19 Oct 2025"},
+      {round:20, name:"Mexico City Grand Prix",     circuit:"Hermanos Rodriguez",        country:"Mexico",       date:"26 Oct 2025"},
+      {round:21, name:"São Paulo Grand Prix",       circuit:"Interlagos",                country:"Brazil",       date:"9 Nov 2025"},
+      {round:22, name:"Las Vegas Grand Prix",       circuit:"Las Vegas Strip",           country:"USA",          date:"22 Nov 2025"},
+      {round:23, name:"Qatar Grand Prix",           circuit:"Lusail",                    country:"Qatar",        date:"30 Nov 2025"},
+      {round:24, name:"Abu Dhabi Grand Prix",       circuit:"Yas Marina",                country:"UAE",          date:"7 Dec 2025"},
+    ],
+    2024: [
+      {round:1,  name:"Bahrain Grand Prix",         circuit:"Bahrain International",     country:"Bahrain",      date:"2 Mar 2024"},
+      {round:2,  name:"Saudi Arabian Grand Prix",   circuit:"Jeddah Corniche",           country:"Saudi Arabia", date:"9 Mar 2024"},
+      {round:3,  name:"Australian Grand Prix",      circuit:"Albert Park",               country:"Australia",    date:"24 Mar 2024"},
+      {round:4,  name:"Japanese Grand Prix",        circuit:"Suzuka",                    country:"Japan",        date:"7 Apr 2024"},
+      {round:5,  name:"Chinese Grand Prix",         circuit:"Shanghai",                  country:"China",        date:"21 Apr 2024"},
+      {round:6,  name:"Miami Grand Prix",           circuit:"Miami International",       country:"USA",          date:"5 May 2024"},
+      {round:7,  name:"Emilia Romagna Grand Prix",  circuit:"Imola",                     country:"Italy",        date:"19 May 2024"},
+      {round:8,  name:"Monaco Grand Prix",          circuit:"Circuit de Monaco",         country:"Monaco",       date:"26 May 2024"},
+      {round:9,  name:"Canadian Grand Prix",        circuit:"Gilles Villeneuve",         country:"Canada",       date:"9 Jun 2024"},
+      {round:10, name:"Spanish Grand Prix",         circuit:"Barcelona-Catalunya",       country:"Spain",        date:"23 Jun 2024"},
+      {round:11, name:"Austrian Grand Prix",        circuit:"Red Bull Ring",             country:"Austria",      date:"30 Jun 2024"},
+      {round:12, name:"British Grand Prix",         circuit:"Silverstone",               country:"UK",           date:"7 Jul 2024"},
+      {round:13, name:"Hungarian Grand Prix",       circuit:"Hungaroring",               country:"Hungary",      date:"21 Jul 2024"},
+      {round:14, name:"Belgian Grand Prix",         circuit:"Spa-Francorchamps",         country:"Belgium",      date:"28 Jul 2024"},
+      {round:15, name:"Dutch Grand Prix",           circuit:"Zandvoort",                 country:"Netherlands",  date:"25 Aug 2024"},
+      {round:16, name:"Italian Grand Prix",         circuit:"Monza",                     country:"Italy",        date:"1 Sep 2024"},
+      {round:17, name:"Azerbaijan Grand Prix",      circuit:"Baku City Circuit",         country:"Azerbaijan",   date:"15 Sep 2024"},
+      {round:18, name:"Singapore Grand Prix",       circuit:"Marina Bay",                country:"Singapore",    date:"22 Sep 2024"},
+      {round:19, name:"United States Grand Prix",   circuit:"Circuit of the Americas",   country:"USA",          date:"20 Oct 2024"},
+      {round:20, name:"Mexico City Grand Prix",     circuit:"Hermanos Rodriguez",        country:"Mexico",       date:"27 Oct 2024"},
+      {round:21, name:"São Paulo Grand Prix",       circuit:"Interlagos",                country:"Brazil",       date:"3 Nov 2024"},
+      {round:22, name:"Las Vegas Grand Prix",       circuit:"Las Vegas Strip",           country:"USA",          date:"23 Nov 2024"},
+      {round:23, name:"Qatar Grand Prix",           circuit:"Lusail",                    country:"Qatar",        date:"1 Dec 2024"},
+      {round:24, name:"Abu Dhabi Grand Prix",       circuit:"Yas Marina",                country:"UAE",          date:"8 Dec 2024"},
+    ],
+    2023: [
+      {round:1,  name:"Bahrain Grand Prix",         circuit:"Bahrain International",     country:"Bahrain",      date:"5 Mar 2023"},
+      {round:2,  name:"Saudi Arabian Grand Prix",   circuit:"Jeddah Corniche",           country:"Saudi Arabia", date:"19 Mar 2023"},
+      {round:3,  name:"Australian Grand Prix",      circuit:"Albert Park",               country:"Australia",    date:"2 Apr 2023"},
+      {round:4,  name:"Azerbaijan Grand Prix",      circuit:"Baku City Circuit",         country:"Azerbaijan",   date:"30 Apr 2023"},
+      {round:5,  name:"Miami Grand Prix",           circuit:"Miami International",       country:"USA",          date:"7 May 2023"},
+      {round:6,  name:"Monaco Grand Prix",          circuit:"Circuit de Monaco",         country:"Monaco",       date:"28 May 2023"},
+      {round:7,  name:"Spanish Grand Prix",         circuit:"Barcelona-Catalunya",       country:"Spain",        date:"4 Jun 2023"},
+      {round:8,  name:"Canadian Grand Prix",        circuit:"Gilles Villeneuve",         country:"Canada",       date:"18 Jun 2023"},
+      {round:9,  name:"Austrian Grand Prix",        circuit:"Red Bull Ring",             country:"Austria",      date:"2 Jul 2023"},
+      {round:10, name:"British Grand Prix",         circuit:"Silverstone",               country:"UK",           date:"9 Jul 2023"},
+      {round:11, name:"Hungarian Grand Prix",       circuit:"Hungaroring",               country:"Hungary",      date:"23 Jul 2023"},
+      {round:12, name:"Belgian Grand Prix",         circuit:"Spa-Francorchamps",         country:"Belgium",      date:"30 Jul 2023"},
+      {round:13, name:"Dutch Grand Prix",           circuit:"Zandvoort",                 country:"Netherlands",  date:"27 Aug 2023"},
+      {round:14, name:"Italian Grand Prix",         circuit:"Monza",                     country:"Italy",        date:"3 Sep 2023"},
+      {round:15, name:"Singapore Grand Prix",       circuit:"Marina Bay",                country:"Singapore",    date:"17 Sep 2023"},
+      {round:16, name:"Japanese Grand Prix",        circuit:"Suzuka",                    country:"Japan",        date:"24 Sep 2023"},
+      {round:17, name:"Qatar Grand Prix",           circuit:"Lusail",                    country:"Qatar",        date:"8 Oct 2023"},
+      {round:18, name:"United States Grand Prix",   circuit:"Circuit of the Americas",   country:"USA",          date:"22 Oct 2023"},
+      {round:19, name:"Mexico City Grand Prix",     circuit:"Hermanos Rodriguez",        country:"Mexico",       date:"29 Oct 2023"},
+      {round:20, name:"São Paulo Grand Prix",       circuit:"Interlagos",                country:"Brazil",       date:"5 Nov 2023"},
+      {round:21, name:"Las Vegas Grand Prix",       circuit:"Las Vegas Strip",           country:"USA",          date:"18 Nov 2023"},
+      {round:22, name:"Abu Dhabi Grand Prix",       circuit:"Yas Marina",                country:"UAE",          date:"26 Nov 2023"},
+    ],
+    2022: [
+      {round:1,  name:"Bahrain Grand Prix",         circuit:"Bahrain International",     country:"Bahrain",      date:"20 Mar 2022"},
+      {round:2,  name:"Saudi Arabian Grand Prix",   circuit:"Jeddah Corniche",           country:"Saudi Arabia", date:"27 Mar 2022"},
+      {round:3,  name:"Australian Grand Prix",      circuit:"Albert Park",               country:"Australia",    date:"10 Apr 2022"},
+      {round:4,  name:"Emilia Romagna Grand Prix",  circuit:"Imola",                     country:"Italy",        date:"24 Apr 2022"},
+      {round:5,  name:"Miami Grand Prix",           circuit:"Miami International",       country:"USA",          date:"8 May 2022"},
+      {round:6,  name:"Spanish Grand Prix",         circuit:"Barcelona-Catalunya",       country:"Spain",        date:"22 May 2022"},
+      {round:7,  name:"Monaco Grand Prix",          circuit:"Circuit de Monaco",         country:"Monaco",       date:"29 May 2022"},
+      {round:8,  name:"Azerbaijan Grand Prix",      circuit:"Baku City Circuit",         country:"Azerbaijan",   date:"12 Jun 2022"},
+      {round:9,  name:"Canadian Grand Prix",        circuit:"Gilles Villeneuve",         country:"Canada",       date:"19 Jun 2022"},
+      {round:10, name:"British Grand Prix",         circuit:"Silverstone",               country:"UK",           date:"3 Jul 2022"},
+      {round:11, name:"Austrian Grand Prix",        circuit:"Red Bull Ring",             country:"Austria",      date:"10 Jul 2022"},
+      {round:12, name:"French Grand Prix",          circuit:"Paul Ricard",               country:"France",       date:"24 Jul 2022"},
+      {round:13, name:"Hungarian Grand Prix",       circuit:"Hungaroring",               country:"Hungary",      date:"31 Jul 2022"},
+      {round:14, name:"Belgian Grand Prix",         circuit:"Spa-Francorchamps",         country:"Belgium",      date:"28 Aug 2022"},
+      {round:15, name:"Dutch Grand Prix",           circuit:"Zandvoort",                 country:"Netherlands",  date:"4 Sep 2022"},
+      {round:16, name:"Italian Grand Prix",         circuit:"Monza",                     country:"Italy",        date:"11 Sep 2022"},
+      {round:17, name:"Singapore Grand Prix",       circuit:"Marina Bay",                country:"Singapore",    date:"2 Oct 2022"},
+      {round:18, name:"Japanese Grand Prix",        circuit:"Suzuka",                    country:"Japan",        date:"9 Oct 2022"},
+      {round:19, name:"United States Grand Prix",   circuit:"Circuit of the Americas",   country:"USA",          date:"23 Oct 2022"},
+      {round:20, name:"Mexico City Grand Prix",     circuit:"Hermanos Rodriguez",        country:"Mexico",       date:"30 Oct 2022"},
+      {round:21, name:"São Paulo Grand Prix",       circuit:"Interlagos",                country:"Brazil",       date:"13 Nov 2022"},
+      {round:22, name:"Abu Dhabi Grand Prix",       circuit:"Yas Marina",                country:"UAE",          date:"20 Nov 2022"},
+    ],
+    2021: [
+      {round:1,  name:"Bahrain Grand Prix",         circuit:"Bahrain International",     country:"Bahrain",      date:"28 Mar 2021"},
+      {round:2,  name:"Emilia Romagna Grand Prix",  circuit:"Imola",                     country:"Italy",        date:"18 Apr 2021"},
+      {round:3,  name:"Portuguese Grand Prix",      circuit:"Algarve International",     country:"Portugal",     date:"2 May 2021"},
+      {round:4,  name:"Spanish Grand Prix",         circuit:"Barcelona-Catalunya",       country:"Spain",        date:"9 May 2021"},
+      {round:5,  name:"Monaco Grand Prix",          circuit:"Circuit de Monaco",         country:"Monaco",       date:"23 May 2021"},
+      {round:6,  name:"Azerbaijan Grand Prix",      circuit:"Baku City Circuit",         country:"Azerbaijan",   date:"6 Jun 2021"},
+      {round:7,  name:"French Grand Prix",          circuit:"Paul Ricard",               country:"France",       date:"20 Jun 2021"},
+      {round:8,  name:"Styrian Grand Prix",         circuit:"Red Bull Ring",             country:"Austria",      date:"27 Jun 2021"},
+      {round:9,  name:"Austrian Grand Prix",        circuit:"Red Bull Ring",             country:"Austria",      date:"4 Jul 2021"},
+      {round:10, name:"British Grand Prix",         circuit:"Silverstone",               country:"UK",           date:"18 Jul 2021"},
+      {round:11, name:"Hungarian Grand Prix",       circuit:"Hungaroring",               country:"Hungary",      date:"1 Aug 2021"},
+      {round:12, name:"Belgian Grand Prix",         circuit:"Spa-Francorchamps",         country:"Belgium",      date:"29 Aug 2021"},
+      {round:13, name:"Dutch Grand Prix",           circuit:"Zandvoort",                 country:"Netherlands",  date:"5 Sep 2021"},
+      {round:14, name:"Italian Grand Prix",         circuit:"Monza",                     country:"Italy",        date:"12 Sep 2021"},
+      {round:15, name:"Russian Grand Prix",         circuit:"Sochi Autodrom",            country:"Russia",       date:"26 Sep 2021"},
+      {round:16, name:"Turkish Grand Prix",         circuit:"Istanbul Park",             country:"Turkey",       date:"10 Oct 2021"},
+      {round:17, name:"United States Grand Prix",   circuit:"Circuit of the Americas",   country:"USA",          date:"24 Oct 2021"},
+      {round:18, name:"Mexico City Grand Prix",     circuit:"Hermanos Rodriguez",        country:"Mexico",       date:"7 Nov 2021"},
+      {round:19, name:"São Paulo Grand Prix",       circuit:"Interlagos",                country:"Brazil",       date:"14 Nov 2021"},
+      {round:20, name:"Qatar Grand Prix",           circuit:"Lusail",                    country:"Qatar",        date:"21 Nov 2021"},
+      {round:21, name:"Saudi Arabian Grand Prix",   circuit:"Jeddah Corniche",           country:"Saudi Arabia", date:"5 Dec 2021"},
+      {round:22, name:"Abu Dhabi Grand Prix",       circuit:"Yas Marina",                country:"UAE",          date:"12 Dec 2021"},
+    ],
+    2020: [
+      {round:1,  name:"Austrian Grand Prix",        circuit:"Red Bull Ring",             country:"Austria",      date:"5 Jul 2020"},
+      {round:2,  name:"Styrian Grand Prix",         circuit:"Red Bull Ring",             country:"Austria",      date:"12 Jul 2020"},
+      {round:3,  name:"Hungarian Grand Prix",       circuit:"Hungaroring",               country:"Hungary",      date:"19 Jul 2020"},
+      {round:4,  name:"British Grand Prix",         circuit:"Silverstone",               country:"UK",           date:"2 Aug 2020"},
+      {round:5,  name:"70th Anniversary Grand Prix",circuit:"Silverstone",               country:"UK",           date:"9 Aug 2020"},
+      {round:6,  name:"Spanish Grand Prix",         circuit:"Barcelona-Catalunya",       country:"Spain",        date:"16 Aug 2020"},
+      {round:7,  name:"Belgian Grand Prix",         circuit:"Spa-Francorchamps",         country:"Belgium",      date:"30 Aug 2020"},
+      {round:8,  name:"Italian Grand Prix",         circuit:"Monza",                     country:"Italy",        date:"6 Sep 2020"},
+      {round:9,  name:"Tuscan Grand Prix",          circuit:"Mugello",                   country:"Italy",        date:"13 Sep 2020"},
+      {round:10, name:"Russian Grand Prix",         circuit:"Sochi Autodrom",            country:"Russia",       date:"27 Sep 2020"},
+      {round:11, name:"Eifel Grand Prix",           circuit:"Nürburgring",               country:"Germany",      date:"11 Oct 2020"},
+      {round:12, name:"Portuguese Grand Prix",      circuit:"Algarve International",     country:"Portugal",     date:"25 Oct 2020"},
+      {round:13, name:"Emilia Romagna Grand Prix",  circuit:"Imola",                     country:"Italy",        date:"1 Nov 2020"},
+      {round:14, name:"Turkish Grand Prix",         circuit:"Istanbul Park",             country:"Turkey",       date:"15 Nov 2020"},
+      {round:15, name:"Bahrain Grand Prix",         circuit:"Bahrain International",     country:"Bahrain",      date:"29 Nov 2020"},
+      {round:16, name:"Sakhir Grand Prix",          circuit:"Bahrain Outer Track",       country:"Bahrain",      date:"6 Dec 2020"},
+      {round:17, name:"Abu Dhabi Grand Prix",       circuit:"Yas Marina",                country:"UAE",          date:"13 Dec 2020"},
+    ],
+    2019: [
+      {round:1,  name:"Australian Grand Prix",      circuit:"Albert Park",               country:"Australia",    date:"17 Mar 2019"},
+      {round:2,  name:"Bahrain Grand Prix",         circuit:"Bahrain International",     country:"Bahrain",      date:"31 Mar 2019"},
+      {round:3,  name:"Chinese Grand Prix",         circuit:"Shanghai",                  country:"China",        date:"14 Apr 2019"},
+      {round:4,  name:"Azerbaijan Grand Prix",      circuit:"Baku City Circuit",         country:"Azerbaijan",   date:"28 Apr 2019"},
+      {round:5,  name:"Spanish Grand Prix",         circuit:"Barcelona-Catalunya",       country:"Spain",        date:"12 May 2019"},
+      {round:6,  name:"Monaco Grand Prix",          circuit:"Circuit de Monaco",         country:"Monaco",       date:"26 May 2019"},
+      {round:7,  name:"Canadian Grand Prix",        circuit:"Gilles Villeneuve",         country:"Canada",       date:"9 Jun 2019"},
+      {round:8,  name:"French Grand Prix",          circuit:"Paul Ricard",               country:"France",       date:"23 Jun 2019"},
+      {round:9,  name:"Austrian Grand Prix",        circuit:"Red Bull Ring",             country:"Austria",      date:"30 Jun 2019"},
+      {round:10, name:"British Grand Prix",         circuit:"Silverstone",               country:"UK",           date:"14 Jul 2019"},
+      {round:11, name:"German Grand Prix",          circuit:"Hockenheimring",            country:"Germany",      date:"28 Jul 2019"},
+      {round:12, name:"Hungarian Grand Prix",       circuit:"Hungaroring",               country:"Hungary",      date:"4 Aug 2019"},
+      {round:13, name:"Belgian Grand Prix",         circuit:"Spa-Francorchamps",         country:"Belgium",      date:"1 Sep 2019"},
+      {round:14, name:"Italian Grand Prix",         circuit:"Monza",                     country:"Italy",        date:"8 Sep 2019"},
+      {round:15, name:"Singapore Grand Prix",       circuit:"Marina Bay",                country:"Singapore",    date:"22 Sep 2019"},
+      {round:16, name:"Russian Grand Prix",         circuit:"Sochi Autodrom",            country:"Russia",       date:"29 Sep 2019"},
+      {round:17, name:"Japanese Grand Prix",        circuit:"Suzuka",                    country:"Japan",        date:"13 Oct 2019"},
+      {round:18, name:"Mexican Grand Prix",         circuit:"Hermanos Rodriguez",        country:"Mexico",       date:"27 Oct 2019"},
+      {round:19, name:"United States Grand Prix",   circuit:"Circuit of the Americas",   country:"USA",          date:"3 Nov 2019"},
+      {round:20, name:"Brazilian Grand Prix",       circuit:"Interlagos",                country:"Brazil",       date:"17 Nov 2019"},
+      {round:21, name:"Abu Dhabi Grand Prix",       circuit:"Yas Marina",                country:"UAE",          date:"1 Dec 2019"},
+    ],
+    2018: [
+      {round:1,  name:"Australian Grand Prix",      circuit:"Albert Park",               country:"Australia",    date:"25 Mar 2018"},
+      {round:2,  name:"Bahrain Grand Prix",         circuit:"Bahrain International",     country:"Bahrain",      date:"8 Apr 2018"},
+      {round:3,  name:"Chinese Grand Prix",         circuit:"Shanghai",                  country:"China",        date:"15 Apr 2018"},
+      {round:4,  name:"Azerbaijan Grand Prix",      circuit:"Baku City Circuit",         country:"Azerbaijan",   date:"29 Apr 2018"},
+      {round:5,  name:"Spanish Grand Prix",         circuit:"Barcelona-Catalunya",       country:"Spain",        date:"13 May 2018"},
+      {round:6,  name:"Monaco Grand Prix",          circuit:"Circuit de Monaco",         country:"Monaco",       date:"27 May 2018"},
+      {round:7,  name:"Canadian Grand Prix",        circuit:"Gilles Villeneuve",         country:"Canada",       date:"10 Jun 2018"},
+      {round:8,  name:"French Grand Prix",          circuit:"Paul Ricard",               country:"France",       date:"24 Jun 2018"},
+      {round:9,  name:"Austrian Grand Prix",        circuit:"Red Bull Ring",             country:"Austria",      date:"1 Jul 2018"},
+      {round:10, name:"British Grand Prix",         circuit:"Silverstone",               country:"UK",           date:"8 Jul 2018"},
+      {round:11, name:"German Grand Prix",          circuit:"Hockenheimring",            country:"Germany",      date:"22 Jul 2018"},
+      {round:12, name:"Hungarian Grand Prix",       circuit:"Hungaroring",               country:"Hungary",      date:"29 Jul 2018"},
+      {round:13, name:"Belgian Grand Prix",         circuit:"Spa-Francorchamps",         country:"Belgium",      date:"26 Aug 2018"},
+      {round:14, name:"Italian Grand Prix",         circuit:"Monza",                     country:"Italy",        date:"2 Sep 2018"},
+      {round:15, name:"Singapore Grand Prix",       circuit:"Marina Bay",                country:"Singapore",    date:"16 Sep 2018"},
+      {round:16, name:"Russian Grand Prix",         circuit:"Sochi Autodrom",            country:"Russia",       date:"30 Sep 2018"},
+      {round:17, name:"Japanese Grand Prix",        circuit:"Suzuka",                    country:"Japan",        date:"7 Oct 2018"},
+      {round:18, name:"United States Grand Prix",   circuit:"Circuit of the Americas",   country:"USA",          date:"21 Oct 2018"},
+      {round:19, name:"Mexican Grand Prix",         circuit:"Hermanos Rodriguez",        country:"Mexico",       date:"28 Oct 2018"},
+      {round:20, name:"Brazilian Grand Prix",       circuit:"Interlagos",                country:"Brazil",       date:"11 Nov 2018"},
+      {round:21, name:"Abu Dhabi Grand Prix",       circuit:"Yas Marina",                country:"UAE",          date:"25 Nov 2018"},
+    ],
+  };
+
+  // ══════════════════════════════════════════════════════
+  //  HELPERS
+  // ══════════════════════════════════════════════════════
+  const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+  function parseIST(str) { return new Date(str + ":00+05:30"); }
+
+  function raceWeekendLabel(d) {
+    const fri = new Date(d); fri.setDate(d.getDate() - 2);
+    return `${fri.getDate()}–${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+  }
+
+  function raceTimeIST(d) {
+    const total = (d.getUTCHours() * 60 + d.getUTCMinutes()) + 330;
+    const hh = Math.floor(total/60)%24, mm = total%60;
+    return `${String(hh).padStart(2,"0")}:${String(mm).padStart(2,"0")} IST`;
+  }
+
+  function countdown(target) {
+    const diff = target - new Date();
+    if (diff <= 0) return "LIVE NOW 🔴";
+    const d=Math.floor(diff/86400000), h=Math.floor((diff%86400000)/3600000), m=Math.floor((diff%3600000)/60000);
+    return d>0 ? `${d}D  ${h}H  ${m}M` : h>0 ? `${h}H  ${m}M` : `${m}M`;
+  }
+
+  function getImg(name) { return CIRCUIT_IMAGES[name] || ""; }
+
+  function categorise() {
+    const now=new Date(), past=[], future=[];
+    RACE_CALENDAR_2025.forEach((r,i)=>{
+      const d=parseIST(r.startIST);
+      (d<now?past:future).push({...r,dateObj:d,round:i+1});
+    });
+    return {past,future};
+  }
+
+  // ══════════════════════════════════════════════════════
+  //  HERO
+  // ══════════════════════════════════════════════════════
+  function buildHero(next) {
+    if (!next) {
+      document.getElementById("heroTitle").textContent = "Season Complete";
+      document.getElementById("heroEyebrow").textContent = "2025 F1 SEASON";
+      return;
+    }
+    const src = getImg(next.name);
+    document.getElementById("heroBackground").style.backgroundImage = src ? `url('${src}')` : "none";
+    document.getElementById("heroEyebrow").textContent = `NEXT RACE — ROUND ${next.round}`;
+    document.getElementById("heroTitle").textContent   = next.name;
+    document.getElementById("heroMeta").innerHTML = `
+      <div class="meta-chip">${next.country}</div>
+      <div class="meta-chip">📍 ${next.circuit}</div>
+      <div class="meta-chip">🗓 ${raceWeekendLabel(next.dateObj)}</div>
+      <div class="meta-chip">⏱ ${raceTimeIST(next.dateObj)}</div>`;
+    const tick = ()=>{ document.getElementById("heroCountdown").textContent=countdown(next.dateObj); };
+    tick(); setInterval(tick, 30000);
+  }
+
+  // ══════════════════════════════════════════════════════
+  //  FEATURED CARD (full-width)
+  // ══════════════════════════════════════════════════════
+  function featuredCard(race, eyebrow) {
+    if (!race) return '<div class="season-over"><span class="big">🏁</span>Nothing to show here yet.</div>';
+    const src = getImg(race.name);
+    return `
+      <div class="featured-race">
+        ${src?`<img class="featured-race-img" src="${src}" alt="${race.name}">` : ""}
+        <div class="featured-race-info">
+          <div class="featured-race-eyebrow">${eyebrow} — ROUND ${race.round}</div>
+          <h2 class="featured-race-name">${race.name}</h2>
+          <div class="featured-race-circuit">📍 ${race.circuit}</div>
+          <div class="featured-meta-row">
+            <span class="featured-chip">🗓 ${raceWeekendLabel(race.dateObj)}</span>
+            <span class="featured-chip">⏱ ${raceTimeIST(race.dateObj)}</span>
+            <span class="featured-chip red">${race.country}</span>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  // ══════════════════════════════════════════════════════
+  //  GRID CARD  (live 2026 / upcoming+previous)
+  // ══════════════════════════════════════════════════════
+  function raceCard(race) {
+    const src = getImg(race.name);
+    return `
+      <div class="race-card">
+        ${src
+          ? `<img class="race-card-img" src="${src}" alt="${race.name}">`
+          : `<div style="height:120px;background:#1a1a1a;position:relative;z-index:1;"></div>`}
+        <div class="race-card-body">
+          <div class="race-card-round">ROUND ${race.round}</div>
+          <div class="race-card-name">${race.name}</div>
+          <div class="race-card-circuit">${race.circuit}</div>
+          <div class="race-card-footer">
+            <span class="race-card-date">${raceWeekendLabel(race.dateObj)}</span>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  // ══════════════════════════════════════════════════════
+  //  GRID CARD  (historical — uses plain date string)
+  // ══════════════════════════════════════════════════════
+  function histCard(race) {
+    const src = getImg(race.name);
+    return `
+      <div class="race-card">
+        ${src
+          ? `<img class="race-card-img" src="${src}" alt="${race.name}">`
+          : `<div style="height:120px;background:#1a1a1a;position:relative;z-index:1;"></div>`}
+        <div class="race-card-body">
+          <div class="race-card-round">ROUND ${race.round}</div>
+          <div class="race-card-name">${race.name}</div>
+          <div class="race-card-circuit">${race.circuit}</div>
+          <div class="race-card-footer">
+            <span class="race-card-date">${race.date}</span>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  // ══════════════════════════════════════════════════════
+  //  BUILD LIVE (2026) VIEW
+  // ══════════════════════════════════════════════════════
+  function buildLiveView() {
+    const {past,future} = categorise();
+
+    const nextRace  = future[0]||null;
+    const afterNext = future[1]||null;
+    const restUp    = future.slice(2);
+    const lastRace  = past.length ? past[past.length-1] : null;
+    const restPrev  = past.length>1 ? [...past].slice(0,-1).reverse() : [];
+
+    buildHero(nextRace);
+
+    document.getElementById("upcoming-featured-label").textContent =
+      afterNext ? `UP NEXT — ROUND ${afterNext.round}` : "UPCOMING";
+    document.getElementById("upcoming-featured").innerHTML =
+      afterNext ? featuredCard(afterNext,"UP NEXT AFTER")
+                : '<div class="season-over"><span class="big">🏁</span>No more races this season.</div>';
+
+    if (restUp.length) {
+      document.getElementById("upcoming-grid-label").textContent = `MORE UPCOMING — ${restUp.length} RACES`;
+      document.getElementById("upcoming-grid").innerHTML = restUp.map(raceCard).join("");
+      document.getElementById("upcoming-grid-wrap").style.display = "block";
+    } else {
+      document.getElementById("upcoming-grid-wrap").style.display = "none";
+    }
+
+    document.getElementById("previous-featured").innerHTML =
+      lastRace ? featuredCard(lastRace,"MOST RECENT")
+               : '<div class="season-over"><span class="big">⏳</span>No races completed yet.</div>';
+
+    if (restPrev.length) {
+      document.getElementById("previous-grid-label").textContent = `EARLIER THIS SEASON — ${restPrev.length} RACES`;
+      document.getElementById("previous-grid").innerHTML = restPrev.map(raceCard).join("");
+      document.getElementById("previous-grid-wrap").style.display = "block";
+    } else {
+      document.getElementById("previous-grid-wrap").style.display = "none";
+    }
+  }
+
+  // ══════════════════════════════════════════════════════
+  //  BUILD HISTORICAL VIEW  (any year except 2026)
+  // ══════════════════════════════════════════════════════
+  function buildHistoricalView(year) {
+    const races = HISTORICAL[year] || [];
+    document.getElementById("historical-title").textContent = `${year} Season`;
+    document.getElementById("historical-count").textContent = `${races.length} RACES`;
+    document.getElementById("historical-grid").innerHTML =
+      races.length ? races.map(histCard).join("")
+                   : '<div class="season-over"><span class="big">📅</span>Calendar not available.</div>';
+  }
+
+  // ══════════════════════════════════════════════════════
+  //  SEASON SWITCH
+  // ══════════════════════════════════════════════════════
+  const liveHero  = document.getElementById("liveHero");
+  const liveTabs  = document.getElementById("liveTabs");
+  const tabUp     = document.getElementById("tab-upcoming");
+  const tabPrev   = document.getElementById("tab-previous");
+  const histView  = document.getElementById("historical-view");
+
+  function switchSeason(year) {
+    const y = parseInt(year);
+    const isLive = (y === 2026);
+    liveHero.style.display = isLive ? "" : "none";
+    liveTabs.style.display = isLive ? "" : "none";
+    tabUp.style.display    = isLive ? "" : "none";
+    tabPrev.style.display  = isLive ? "" : "none";
+    histView.style.display = isLive ? "none" : "block";
+    if (isLive) {
+      buildLiveView();
+    } else {
+      buildHistoricalView(y);
+    }
+  }
+
+  document.getElementById("seasonSelect").addEventListener("change", e => switchSeason(e.target.value));
+
+  // ══════════════════════════════════════════════════════
+  //  TABS
+  // ══════════════════════════════════════════════════════
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach(p=>p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("tab-"+btn.dataset.tab).classList.add("active");
+    });
+  });
+
+  // ══════════════════════════════════════════════════════
+  //  BOOT
+  // ══════════════════════════════════════════════════════
+  document.addEventListener("DOMContentLoaded", () => {
+    if (typeof updateNextRaceBanner === "function") updateNextRaceBanner();
+    switchSeason(document.getElementById("seasonSelect").value);
+  });
+  </script>
+</body>
+</html>

@@ -1,0 +1,607 @@
+/* BASE RESET */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #000;
+  color: #fff;
+  font-family: 'Orbitron', sans-serif;
+}
+
+/* HEADER */
+header, footer, section {
+  background-color: transparent;
+  color: white;
+}
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  background-color: #000;
+}
+.logo {
+  width: 120px;
+  height: auto;
+  cursor: pointer;
+}
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+a:hover {
+  transform: scale(1.1);
+  border-bottom: 2px solid red;
+  color: #ff1e1e;
+}
+
+/* HERO SECTION */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding: 0 20px;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  background: black;
+}
+.hero video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;              
+  transform: translate(-50%, -50%);
+  z-index: 0;                     
+  pointer-events: none;           
+  will-change: transform;         
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.6));
+  pointer-events: none;
+}
+.hero.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 2rem;
+  max-width: 1100px;
+}
+.hero-content h1 {
+  font-size: clamp(2rem,6vw,3rem);
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 4px black;
+  font-weight: bold;
+}
+.hero-content p {
+  font-size: clamp(1rem, 2.2vw, 1.2rem);
+  text-shadow: 2px 2px 4px black;
+}
+
+/* LOADING SCREEN */
+#loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: black;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease-in-out;
+  flex-direction: column;
+}
+#loading-screen.show {
+  opacity: 1;
+  pointer-events: all;
+}
+.fade-logo {
+  width: 150px;
+  opacity: 0;
+  transform: scale(0.95);
+  animation: fadeInOutZoom 1.2s ease-in-out forwards;
+}
+.fade-animation {
+  animation: fadeInOutZoom 1.2s forwards;
+}
+@keyframes fadeInOutZoom {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+/* NEXT RACE */
+.next-race {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  background-color: #000;
+  color: white;
+  font-family: 'Formula1 Display', sans-serif;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+.next-race .next-race-date {
+  color: #ff5252;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+  animation: glow 1.5s infinite alternate;
+}
+@keyframes glow {
+  from {
+    text-shadow: 0 0 5px #ff0000;
+  }
+  to {
+    text-shadow: 0 0 15px #ff4d4d;
+  }
+}
+
+/* SEASON TITLE */
+.season-section {
+  padding: 2rem 1rem;
+  text-align: center;
+}
+.season-title {
+  font-size: 2.5rem;
+  font-weight: 900;
+  font-family: 'Formula1 Display', sans-serif;
+  color: white;
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border-bottom: 2px solid red;
+  display: inline-block;
+  padding-bottom: 0.5rem;
+}
+.drivers-subheading {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-top: 0.5rem;
+  margin-bottom: 1.5rem;
+  color: #ff5252;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* DRIVER CARDS */
+.driver-cards {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 40px;
+  position: relative;
+}
+.driver-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  background: linear-gradient(to top, #1e1e1e, #444);
+  border-radius: 16px;
+  padding: 20px;
+  width: 360px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.5);
+  z-index: 1;
+  transition: transform 0.3s ease;
+  min-height: 180px;
+  position: relative;
+}
+.driver-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    repeating-linear-gradient(
+      45deg, 
+      rgba(255, 255, 255, 0.05) 0px, 
+      rgba(255, 255, 255, 0.05) 4px, 
+      transparent 4px, 
+      transparent 8px
+    ),
+    radial-gradient(circle at top right, rgba(255, 0, 0, 0.1), transparent 70%);
+  z-index: 0;
+  border-radius: 16px;
+  pointer-events: none;
+}
+.driver-card:hover {
+  transform: scale(1.05);
+  z-index: 10;
+}
+.driver-card img {
+  width: 160px;
+  height: 200px;
+  object-fit: cover;
+  object-position: center top;
+  margin-left: 15px;
+  border-radius: 10px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 60%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 60%, rgba(0, 0, 0, 0) 100%);
+  z-index: 2;
+}
+.driver-info {
+  flex: 1;
+  text-align: left;
+  z-index: 2;
+}
+.driver-card .position {
+  font-size: 1.2rem;
+  color: #ccc;
+}
+.driver-card .name {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin: 0.2rem 0;
+}
+.driver-card .team {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+.driver-card .flag {
+  width: 30px;
+  height: 20px;
+  margin-top: 5px;
+  display: inline-block;
+  z-index: 5;
+  position: relative;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+  object-fit: contain;
+}
+.driver-card .points {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #f00;
+}
+.driver-card .points span {
+  font-size: 0.9rem;
+  color: #999;
+}
+.driver-card.first {
+  background: linear-gradient(to right, #00c4cc, #007a87);
+}
+.driver-card.second {
+  background: linear-gradient(to right, #c00000, #ff0000);
+}
+.driver-card.third {
+  background: linear-gradient(to right, #00c4cc, #007a87);
+}
+.section-divider {
+  border: none;
+  border-top: 1px solid #444;
+  margin: 4rem auto 2rem;
+  width: 80%;
+}
+.team-cards {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  padding-bottom: 4rem;
+}
+.driver-card .logo {
+  width: 50px;
+  height: 40px;
+  margin-top: 5px;
+  display: inline-block;
+  z-index: 5;
+  position: relative;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+  object-fit: contain;
+}
+.driver-card .driver-car {
+  width: 160px;
+  height: 100px;
+  object-fit: cover;
+  object-position:  left center;
+  margin-left: 0px;
+  transform: translateY(-15px);
+  border-radius: 10px;
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 60%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 60%, rgba(0, 0, 0, 0) 100%);
+  z-index: 2;
+}
+.team-card.mclaren {
+  background: linear-gradient(to right, #ff7f00, #ff9900);
+}
+.team-card.ferrari {
+  background: linear-gradient(to right, #c00000, #ff0000);
+}
+.team-card.mercedes {
+  background: linear-gradient(to right, #00c4cc, #007a87);
+}
+
+/*DRIVERS GRID*/
+.driver-grid {
+  display: flex;
+  flex-direction: row;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  gap: 1.5rem;
+  padding-bottom: 1.5rem;
+  margin-top: 2.5rem;
+  width: 100%;
+  padding-left: 16px;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+}
+.driver-grid::-webkit-scrollbar {
+  height: 10px;
+  background: #222;
+  border-radius: 10px;
+}
+.driver-grid::-webkit-scrollbar-thumb {
+  background: #ff5252;
+  border-radius: 10px;
+}
+.grid-card {
+  width: 180px;
+  height: 228px;
+  flex: 0 0 180px;
+  background: repeating-linear-gradient(45deg,rgba(255,255,255,0.10) 0px,rgba(255,255,255,0.10) 12px,transparent 12px,transparent 24px);
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  margin: 16px 0 1rem 0;
+  transition: transform 0.18s, box-shadow 0.18s;
+  position: relative;
+  overflow: visible;
+  scroll-snap-align: start;
+}
+.grid-card:hover {
+  transform: translateY(-6px) scale(1.04);
+  box-shadow: 0 10px 28px rgba(255,30,30,0.18), 0 6px 24px rgba(0,0,0,0.10);
+}
+.grid-card img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  object-position: top center;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  box-shadow: 0 6px 28px rgba(0,0,0,0.15);
+  position: relative;
+  z-index: 1;
+  filter: contrast(0.96) brightness(0.98);
+}
+.grid-card p {
+  margin: 0;
+  padding: 14px 0 0 0;
+  font-size: 1.06rem;
+  font-weight: bold;
+  color: #fff;
+  text-align: center;
+  letter-spacing: 0;
+  flex-grow: 1;
+  background: none;
+}
+.grid-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(120deg, rgba(255,255,255,0.04) 45%, rgba(255,0,0,0.09) 95%);
+  z-index: 0;
+  pointer-events: none;
+}
+.grid-card img::after {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; width: 100%; height: 100%;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.02) 60%,
+    rgba(0,0,0,0.18) 88%,
+    rgba(0,0,0,0.34) 100%
+  );
+}
+.grid-card img, .grid-card p {
+  position: relative;
+  z-index: 1;
+}
+.grid-card.oscar, .grid-card.norris {
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.10) 0px, rgba(255,255,255,0.10) 12px, transparent 12px, transparent 24px),
+    linear-gradient(135deg, #ff7f00 40%, #ff9900 100%);
+}
+
+.grid-card.leclerc, .grid-card.hamilton {
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.10) 0px, rgba(255,255,255,0.10) 12px, transparent 12px, transparent 24px),
+    linear-gradient(135deg, #c00000 35%, #ff0000 100%);
+}
+
+.grid-card.russell, .grid-card.antonelli {
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.10) 0px, rgba(255,255,255,0.10) 12px, transparent 12px, transparent 24px),
+    linear-gradient(135deg, #00c4cc 40%, #007a87 100%);
+}
+
+.grid-card.verstappen, .grid-card.hadjar {
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.10) 0px, rgba(255,255,255,0.10) 12px, transparent 12px, transparent 24px),
+    linear-gradient(135deg, #002fff 45%, #0055ff 100%);
+}
+
+.grid-card.albon, .grid-card.sainz {
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.10) 0px, rgba(255,255,255,0.10) 12px, transparent 12px, transparent 24px),
+    linear-gradient(135deg, #0055cc 45%, #00c3ff 100%);
+}
+
+.grid-card.hulkenberg, .grid-card.bortoleto {
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.10) 0px, rgba(255,255,255,0.10) 12px, transparent 12px, transparent 24px),
+    linear-gradient(135deg, #9b2323 45%, #110404 100%);
+}
+
+.grid-card.lawson, .grid-card.lindblad {
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.10) 0px, rgba(255,255,255,0.10) 12px, transparent 12px, transparent 24px),
+    linear-gradient(135deg, #2345AB 45%, #6C98FF 100%);
+}
+
+.grid-card.stroll, .grid-card.alonso {
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.10) 0px, rgba(255,255,255,0.10) 12px, transparent 12px, transparent 24px),
+    linear-gradient(135deg, #2a8e6b 45%, #1c8163 100%);
+}
+
+.grid-card.ocon, .grid-card.bearman {
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.10) 0px, rgba(255,255,255,0.10) 12px, transparent 12px, transparent 24px),
+    linear-gradient(135deg, #4D5052 45%, #9C9FA2 100%);
+}
+
+.grid-card.gasly, .grid-card.colapinto {
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.10) 0px, rgba(255,255,255,0.10) 12px, transparent 12px, transparent 24px),
+    linear-gradient(135deg, #b754b5 45%, #6b2267 100%);
+}
+.grid-card.perez, .grid-card.bottas {
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.10) 0px, rgba(255,255,255,0.10) 12px, transparent 12px, transparent 24px),
+    linear-gradient(135deg, #3a3d3e 45%, #616769 100%);
+}
+
+/*PARTNERS*/
+.partners-section {
+  margin-top: 3rem;
+  padding: 0 1rem;
+}
+.partners-logos {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: flex-start;
+  align-items: center;
+}
+.partner-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 70px;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: box-shadow 0.18s, background-color 0.18s transform 0.18s;
+  padding: 8px;
+}
+.partner-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: none;
+  transition: filter 0.18s;
+}
+.partner-logo:hover {
+  background: #444;
+  box-shadow: 0 4px 18px rgba(80,80,80,0.13);
+  border: none;
+  transform: scale(1.12);
+}
+/* TEAMS GRID */
+#teams-grid .grid-card {
+  width: 300px !important;
+  flex: 0 0 300px !important;
+  height: 260px !important;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0;
+}
+
+.team-card-inner {
+  position: relative;
+  width: 100%;
+  flex: 1;
+}
+
+#teams-grid .grid-card img.team-logo-badge {
+  position: absolute !important;
+  top: 10px !important;
+  left: 12px !important;
+  width: auto !important;
+  height: 32px !important;
+  object-fit: contain !important;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 1px 3px rgba(0,0,0,0.8)) !important;
+  z-index: 5 !important;
+}
+
+#teams-grid .grid-card img.team-car-img {
+  width: 100% !important;
+  height: 200px !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 28px 10px 4px 10px !important;
+  display: block !important;
+}
+
+#teams-grid .grid-card p {
+  font-size: 0.85rem !important;
+  padding: 6px 0 8px 0 !important;
+  white-space: normal !important;
+  text-align: center !important;
+  line-height: 1.2 !important;
+  width: 100% !important;
+}
